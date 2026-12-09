@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Air Canvas — Gesture Drawing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="panel">
+        <header class="brand">
+          <p class="eyebrow">Gesture-controlled</p>
+          <h1>Air Canvas</h1>
+          <p class="lede">
+            Point your index finger at the camera to draw. Pinch thumb and index
+            together to lift the pen.
+          </p>
+        </header>
+
+        <section class="status-card">
+          <div class="status-row">
+            <span class="dot" id="statusDot"></span>
+            <strong id="statusLabel">Camera off</strong>
+          </div>
+          <p id="statusHint">Allow the camera, then hold your hand in view.</p>
+        </section>
+
+        <section>
+          <h2>Brush</h2>
+          <div class="swatches" id="swatches"></div>
+          <label class="slider">
+            <span>Size <em id="sizeValue">8</em></span>
+            <input id="size" type="range" min="2" max="48" value="8" />
+          </label>
+        </section>
+
+        <section class="actions">
+          <button id="startBtn" type="button">Start camera</button>
+          <button id="undoBtn" type="button" class="ghost">Undo</button>
+          <button id="clearBtn" type="button" class="ghost">Clear</button>
+          <button id="saveBtn" type="button" class="ghost">Save PNG</button>
+        </section>
+
+        <section class="legend">
+          <h2>Gestures</h2>
+          <ul>
+            <li><kbd>Index up</kbd> Draw</li>
+            <li><kbd>Pinch</kbd> Lift pen</li>
+            <li><kbd>Index + middle</kbd> Erase</li>
+            <li><kbd>Open palm</kbd> Pause</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="stage">
+        <canvas id="draw" aria-label="Drawing canvas"></canvas>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div class="cursor" id="cursor" hidden></div>
+        <div class="cam-wrap">
+          <video id="webcam" playsinline autoplay muted></video>
+          <canvas id="hands" aria-hidden="true"></canvas>
+        </div>
+        <p class="hint" id="stageHint">Start the camera to draw in the air.</p>
+      </main>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
